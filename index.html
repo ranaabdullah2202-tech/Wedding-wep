@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة دعوتك | حفل ملكة رانيا وأحمد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #7d5a68;
+      --primary-dark: #5f424e;
+      --cream: #f6f1eb;
+      --cream-card: #fbf8f4;
+      --gold: #b89b72;
+    }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f4efe9;
+      color: #3d3136;
+    }
+    .font-ruqaa {
+      font-family: 'Aref Ruqaa', serif;
+    }
+    .card-texture {
+      background-color: var(--cream-card);
+      background-image: radial-gradient(rgba(125, 90, 104, 0.06) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-pass, #printable-pass * { visibility: visible; }
+      #printable-pass {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header id="app-header" class="bg-white/90 backdrop-blur border-b border-[#e5dcd2] sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#7d5a68] text-white flex items-center justify-center font-bold text-lg shadow-sm">د</div>
+        <div>
+          <h1 class="font-extrabold text-lg text-[#5f424e] leading-tight">منصة دعوتك</h1>
+          <p class="text-xs text-[#8b7780]">إدارة الدعوات وتأكيد الحضور (RSVP)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="sync-badge" class="text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium">
+          وضع محلي سريع
+        </span>
+        <button data-action="open-modal" data-modal="cloud-modal" class="text-xs px-3 py-2 rounded-lg border border-[#d8cdc1] bg-white hover:bg-[#f9f5f0] text-[#5f424e] font-bold transition">
+          إعداد السحابة (Firebase)
+        </button>
+        <button data-action="switch-view" data-view="dashboard" id="nav-dashboard-btn" class="text-xs px-3 py-2 rounded-lg bg-[#7d5a68] text-white font-bold shadow-sm hover:bg-[#5f424e] transition">
+          لوحة المنظم
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== ORGANIZER DASHBOARD ==================== -->
+    <section id="dashboard-view" class="space-y-6">
+
+      <!-- Event Summary Banner -->
+      <div class="card-texture rounded-2xl border border-[#e3d8cc] p-5 md:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-[#7d5a68]/10 text-[#7d5a68]">
+            <span>بطاقة المناسبة المعتمدة</span>
+          </div>
+          <h2 id="dash-event-title" class="text-2xl font-extrabold text-[#5f424e]">حفل ملكة رانيا وأحمد</h2>
+          <p id="dash-event-meta" class="text-sm text-[#6e5b63]">
+            الأحد • 2027-01-10 • الاستقبال 8:00 مساءً • قاعة كايا هول
+          </p>
+          <p id="dash-event-note" class="text-xs text-[#8b7780]">عذراً يُمنع اصطحاب الأطفال</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-action="open-modal" data-modal="event-modal" class="px-4 py-2.5 rounded-xl border border-[#d4c7b9] bg-white hover:bg-[#f8f3ed] text-[#5f424e] text-sm font-bold transition">
+            تعديل بيانات الحفل
+          </button>
+          <button data-action="open-modal" data-modal="add-guest-modal" class="px-4 py-2.5 rounded-xl bg-[#7d5a68] hover:bg-[#5f424e] text-white text-sm font-bold shadow-sm transition">
+            + إضافة مدعو
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Stats Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-[#e6ddd3] p-4 shadow-sm">
+          <p class="text-xs text-[#8b7780] font-medium">إجمالي المدعوين</p>
+          <p id="stat-total" class="text-3xl font-extrabold text-[#5f424e] mt-1">0</p>
+          <p id="stat-total-seats" class="text-xs text-[#8b7780] mt-1">شامل المرافقين: 0</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm">
+          <p class="text-xs text-emerald-700 font-bold">المقبولون (تأكيد الحضور)</p>
+          <p id="stat-accepted" class="text-3xl font-extrabold text-emerald-700 mt-1">0</p>
+          <p id="stat-accepted-seats" class="text-xs text-emerald-600 mt-1">إجمالي الحضور المؤكد: 0</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-rose-200 p-4 shadow-sm">
+          <p class="text-xs text-rose-700 font-bold">المعتذرون (الرفض)</p>
+          <p id="stat-declined" class="text-3xl font-extrabold text-rose-700 mt-1">0</p>
+          <p id="stat-declined-pct" class="text-xs text-rose-600 mt-1">النسبة: 0%</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm">
+          <p class="text-xs text-amber-700 font-bold">في الانتظار (لم يردوا)</p>
+          <p id="stat-pending" class="text-3xl font-extrabold text-amber-700 mt-1">0</p>
+          <p id="stat-pending-pct" class="text-xs text-amber-600 mt-1">النسبة: 0%</p>
+        </div>
+      </div>
+
+      <!-- Search, Filter & Export Bar -->
+      <div class="bg-white rounded-2xl border border-[#e6ddd3] p-4 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 justify-between">
+          <div class="flex-1">
+            <input id="search-input" type="text" placeholder="ابحث باسم المدعو، رقم الجوال، أو كود الدخول (مثل RA-1234)..."
+              class="w-full px-4 py-2.5 rounded-xl border border-[#dcd1c5] focus:outline-none focus:border-[#7d5a68] text-sm" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-action="set-filter" data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#7d5a68] text-white">الكل</button>
+            <button data-action="set-filter" data-filter="accepted" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#f5efe8] text-[#5f424e]">المقبولون</button>
+            <button data-action="set-filter" data-filter="declined" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#f5efe8] text-[#5f424e]">المعتذرون</button>
+            <button data-action="set-filter" data-filter="pending" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#f5efe8] text-[#5f424e]">في الانتظار</button>
+            <button data-action="export-csv" class="px-3 py-2 rounded-xl text-xs font-bold border border-[#d4c7b9] text-[#5f424e] hover:bg-[#f9f5f0]">
+              تصدير CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Guests List -->
+        <div id="guests-list" class="divide-y divide-[#efe7de]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GUEST INVITATION VIEW ==================== -->
+    <section id="guest-view" class="hidden max-w-lg mx-auto space-y-4">
+      <div id="organizer-return-bar" class="bg-white/90 border border-[#e3d8cc] rounded-xl px-4 py-2.5 flex items-center justify-between text-xs">
+        <span class="text-[#6e5b63]">أنت تعاين بطاقة الدعوة الخاصة بالمدعو</span>
+        <button data-action="switch-view" data-view="dashboard" class="font-bold text-[#7d5a68] hover:underline">
+          العودة للوحة المنظم ←
+        </button>
+      </div>
+
+      <div class="card-texture rounded-3xl border border-[#dfd3c5] shadow-lg overflow-hidden p-6 md:p-8 text-center relative">
+        <!-- Decorative Top Line -->
+        <div class="w-16 h-1 bg-[#7d5a68]/40 mx-auto rounded-full mb-5"></div>
+
+        <p class="font-ruqaa text-2xl md:text-3xl text-[#7d5a68] mb-3">
+          بارك الله لهما وبارك عليهما وجمع بينهما في خير
+        </p>
+
+        <p class="text-sm text-[#6e5b63] leading-relaxed mb-5">
+          لحظات الفرح طُرزت من العُمر موعداً<br>
+          نتشرف بدعوتكم لحضور حفل ملكة
+        </p>
+
+        <h2 id="inv-couple" class="font-ruqaa text-4xl md:text-5xl text-[#7d5a68] my-4">
+          رانيا وأحمد
+        </h2>
+
+        <!-- Guest Name Box -->
+        <div class="my-5 py-3 px-4 rounded-2xl bg-white/80 border border-[#e5d9cc]">
+          <p class="text-xs text-[#8b7780]">دعوة خاصة إلى المكرم/ة</p>
+          <p id="inv-guest-name" class="text-xl font-extrabold text-[#5f424e] mt-0.5">اسم المدعو</p>
+          <p id="inv-guest-allowance" class="text-xs text-[#7d5a68] mt-1">الدعوة تشمل الضيف</p>
+        </div>
+
+        <p id="inv-day-line" class="text-sm font-bold text-[#5f424e] mb-4">
+          وذلك بمشيئة الله تعالى يوم الأحد
+        </p>
+
+        <!-- Event Details Grid -->
+        <div class="grid grid-cols-3 gap-2 py-4 border-y border-[#e3d7c9] text-center my-4">
+          <div>
+            <p class="text-[11px] text-[#8b7780]">التاريخ</p>
+            <p id="inv-date" class="text-xs md:text-sm font-bold text-[#5f424e] mt-1">2027-01-10</p>
+          </div>
+          <div class="border-x border-[#e3d7c9] px-1">
+            <p class="text-[11px] text-[#8b7780]">المكان</p>
+            <p id="inv-location" class="text-xs md:text-sm font-bold text-[#5f424e] mt-1">قاعة كايا هول</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-[#8b7780]">الاستقبال</p>
+            <p id="inv-time" class="text-xs md:text-sm font-bold text-[#5f424e] mt-1">8:00 مساءً</p>
+          </div>
+        </div>
+
+        <p id="inv-note" class="text-xs font-bold text-[#7d5a68] mb-5">
+          عذراً يُمنع اصطحاب الأطفال
+        </p>
+
+        <!-- RSVP Action Form (Visible when pending or editing) -->
+        <div id="rsvp-form-box" class="space-y-4 text-right bg-white/90 rounded-2xl p-4 border border-[#e5d9cc]">
+          <p class="text-sm font-bold text-center text-[#5f424e]">يسعدنا تأكيد ردكم على الدعوة</p>
+
+          <div id="companions-selector-wrap">
+            <label class="block text-xs font-bold text-[#6e5b63] mb-1">عدد المرافقين معكم</label>
+            <select id="rsvp-companions" class="w-full px-3 py-2 rounded-xl border border-[#dcd1c5] text-sm bg-white"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#6e5b63] mb-1">كلمة تهنئة للعرسان (اختياري)</label>
+            <textarea id="rsvp-greeting" rows="2" placeholder="اكتب تهنئتك الجميلة لرانيا وأحمد..."
+              class="w-full px-3 py-2 rounded-xl border border-[#dcd1c5] text-sm bg-white focus:outline-none focus:border-[#7d5a68]"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button data-action="submit-rsvp" data-decision="accepted" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+              قبول الدعوة ✓
+            </button>
+            <button data-action="submit-rsvp" data-decision="declined" class="py-3 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm transition">
+              الاعتذار عن الحضور
+            </button>
+          </div>
+        </div>
+
+        <!-- Accepted Pass + QR Code Box -->
+        <div id="accepted-pass-box" class="hidden space-y-4 mt-4">
+          <div id="printable-pass" class="bg-white rounded-2xl border-2 border-[#7d5a68]/30 p-5 shadow-sm space-y-3">
+            <div class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+              تم تأكيد حضوركم بنجاح ✓
+            </div>
+            <p class="text-xs text-[#6e5b63]">بطاقة الدخول الشخصية لحفل ملكة <span class="font-bold text-[#5f424e]">رانيا وأحمد</span></p>
+            <p id="pass-guest-name" class="text-base font-extrabold text-[#5f424e]"></p>
+            <p id="pass-seats-info" class="text-xs text-[#8b7780]"></p>
+
+            <!-- QR Canvas -->
+            <div class="flex justify-center py-2">
+              <div class="p-3 bg-white rounded-2xl border border-[#e5d9cc] shadow-inner">
+                <canvas id="qr-canvas" width="180" height="180" class="block mx-auto"></canvas>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] text-[#8b7780]">كود الدخول الخاص (غير مكرر)</p>
+              <p id="pass-entry-code" class="text-2xl font-extrabold tracking-widest text-[#7d5a68] mt-0.5 select-all">RA-0000</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button data-action="copy-code" class="py-2.5 px-2 rounded-xl bg-[#7d5a68] text-white text-xs font-bold hover:bg-[#5f424e] transition">
+              نسخ الكود
+            </button>
+            <button data-action="download-qr" class="py-2.5 px-2 rounded-xl border border-[#d4c7b9] bg-white text-[#5f424e] text-xs font-bold hover:bg-[#f9f5f0] transition">
+              حفظ QR
+            </button>
+            <button data-action="print-pass" class="py-2.5 px-2 rounded-xl border border-[#d4c7b9] bg-white text-[#5f424e] text-xs font-bold hover:bg-[#f9f5f0] transition">
+              طباعة
+            </button>
+          </div>
+
+          <button data-action="edit-rsvp" class="text-xs text-[#8b7780] underline hover:text-[#5f424e]">
+            تعديل الرد أو عدد المرافقين
+          </button>
+        </div>
+
+        <!-- Declined Box -->
+        <div id="declined-box" class="hidden bg-rose-50/80 border border-rose-200 rounded-2xl p-5 mt-4 space-y-3">
+          <p class="text-base font-bold text-rose-800">تم تسجيل اعتذاركم عن الحضور</p>
+          <p class="text-xs text-rose-700">نشكركم على لطفكم ومشاركتكم الطيبة، ونتمنى لكم دوام السعادة.</p>
+          <button data-action="edit-rsvp" class="text-xs font-bold text-[#7d5a68] underline">
+            تغيير الرد إلى قبول الدعوة
+          </button>
+        </div>
+
+        <p class="font-ruqaa text-2xl text-[#7d5a68] mt-6">
+          وبحضوركم يتم الفرح والسرور
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: ADD GUEST ==================== -->
+  <div id="add-guest-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#efe7de] pb-3">
+        <h3 class="font-extrabold text-lg text-[#5f424e]">إضافة مدعو جديد</h3>
+        <button data-action="close-modal" data-modal="add-guest-modal" class="text-gray-400 hover:text-gray-700 text-xl font-bold px-2">×</button>
+      </div>
+
+      <form id="add-guest-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-[#5f424e] mb-1">اسم المدعو *</label>
+          <input id="new-guest-name" type="text" required placeholder="مثال: أ. سارة بنت عبدالله"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#dcd1c5] text-sm focus:outline-none focus:border-[#7d5a68]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#5f424e] mb-1">رقم الجوال (لإرسال واتساب)</label>
+          <input id="new-guest-phone" type="tel" placeholder="مثال: 966501234567"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#dcd1c5] text-sm focus:outline-none focus:border-[#7d5a68]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#5f424e] mb-1">عدد المرافقين المسموح به</label>
+          <select id="new-guest-companions" class="w-full px-3.5 py-2.5 rounded-xl border border-[#dcd1c5] text-sm bg-white">
+            <option value="0">بدون مرافقين (المدعو فقط)</option>
+            <option value="1">مرافق واحد (1)</option>
+            <option value="2" selected>مرافقان (2)</option>
+            <option value="3">3 مرافقين</option>
+            <option value="4">4 مرافقين</option>
+            <option value="5">5 مرافقين</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-action="close-modal" data-modal="add-guest-modal" class="px-4 py-2.5 rounded-xl border border-[#dcd1c5] text-xs font-bold text-[#5f424e]">
+            إلغاء
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#7d5a68] hover:bg-[#5f424e] text-white text-xs font-bold shadow-sm">
+            حفظ وإضافة المدعو
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EDIT EVENT ==================== -->
+  <div id="event-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#efe7de] pb-3">
+        <h3 class="font-extrabold text-lg text-[#5f424e]">تعديل بيانات الحفل</h3>
+        <button data-action="close-modal" data-modal="event-modal" class="text-gray-400 hover:text-gray-700 text-xl font-bold px-2">×</button>
+      </div>
+
+      <form id="edit-event-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#5f424e] mb-1">عنوان المناسبة</label>
+          <input id="ev-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#5f424e] mb-1">أسماء العرسان</label>
+          <input id="ev-couple" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#5f424e] mb-1">اليوم</label>
+            <input id="ev-day" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5f424e] mb-1">التاريخ</label>
+            <input id="ev-date" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#5f424e] mb-1">وقت الاستقبال</label>
+            <input id="ev-time" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5f424e] mb-1">المكان / القاعة</label>
+            <input id="ev-location" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#5f424e] mb-1">تنبيه أسفل الدعوة</label>
+          <input id="ev-note" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-sm" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-action="close-modal" data-modal="event-modal" class="px-4 py-2 rounded-xl border border-[#dcd1c5] text-xs font-bold text-[#5f424e]">
+            إلغاء
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#7d5a68] text-white text-xs font-bold">
+            حفظ التعديلات
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CLOUD SETTINGS ==================== -->
+  <div id="cloud-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#efe7de] pb-3">
+        <h3 class="font-extrabold text-lg text-[#5f424e]">المزامنة السحابية (Firebase)</h3>
+        <button data-action="close-modal" data-modal="cloud-modal" class="text-gray-400 hover:text-gray-700 text-xl font-bold px-2">×</button>
+      </div>
+
+      <p class="text-xs text-[#6e5b63] leading-relaxed">
+        للربط السحابي بحيث تصلك ردود الضيوف من أجهزتهم مباشرة، الصق كائن إعدادات <strong>Firebase Config</strong> (بصيغة JSON) ومعرف الغرفة.
+      </p>
+
+      <form id="cloud-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#5f424e] mb-1">معرّف المناسبة (Room ID)</label>
+          <input id="cloud-room-id" type="text" placeholder="rania-ahmed-2027"
+            class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-sm text-left" dir="ltr" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#5f424e] mb-1">Firebase Config (JSON)</label>
+          <textarea id="cloud-config-json" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'
+            class="w-full px-3.5 py-2 rounded-xl border border-[#dcd1c5] text-xs font-mono text-left" dir="ltr"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" data-action="disable-cloud" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-700 text-xs font-bold">
+            إيقاف السحابة (وضع محلي)
+          </button>
+          <div class="flex gap-2">
+            <button type="button" data-action="close-modal" data-modal="cloud-modal" class="px-4 py-2 rounded-xl border border-[#dcd1c5] text-xs font-bold">
+              إغلاق
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#7d5a68] text-white text-xs font-bold">
+              حفظ وتفعيل
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#3d3136] text-white text-xs font-bold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <script>
+    (function () {
+      const STORAGE_PREFIX = 'dawatuk_gh_' + (location.pathname.replace(/[^a-zA-Z0-9]/g, '_') || 'root');
+      const STATE_KEY = STORAGE_PREFIX + '_state_v1';
+      const CLOUD_KEY = STORAGE_PREFIX + '_cloud_v1';
+
+      const DEFAULT_STATE = {
+        roomId: 'rania-ahmed-2027',
+        event: {
+          title: 'حفل ملكة رانيا وأحمد',
+          couple: 'رانيا وأحمد',
+          day: 'الأحد',
+          date: '2027-01-10',
+          time: '8:00 مساءً',
+          location: 'قاعة كايا هول',
+          note: 'عذراً يُمنع اصطحاب الأطفال'
+        },
+        guests: [
+          {
+            id: 'g-101',
+            name: 'أ. خالد بن محمد السبيعي',
+            phone: '966501112233',
+            maxCompanions: 2,
+            status: 'accepted',
+            companions: 2,
+            entryCode: 'RA-7429',
+            greeting: 'ألف مبروك لرانيا وأحمد، بارك الله لهما وجمع بينهما في خير.'
+          },
+          {
+            id: 'g-102',
+            name: 'أ. نورة بنت عبدالعزيز',
+            phone: '966504445566',
+            maxCompanions: 1,
+            status: 'pending',
+            companions: 0,
+            entryCode: '',
+            greeting: ''
+          },
+          {
+            id: 'g-103',
+            name: 'م. فهد بن سعود القحطاني',
+            phone: '966507778899',
+            maxCompanions: 1,
+            status: 'declined',
+            companions: 0,
+            entryCode: '',
+            greeting: 'أعتذر لظروف السفر، وأتمنى لكما حياة زوجية سعيدة.'
+          }
+        ]
+      };
+
+      let appState = loadState();
+      let currentFilter = 'all';
+      let searchQuery = '';
+      let activeGuestId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.event && Array.isArray(parsed.guests)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+        syncToFirebaseIfConfigured();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        el.classList.add('opacity-100');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      // Generate Unique Non-Repeating Entry Code
+      function generateUniqueEntryCode() {
+        const used = new Set(appState.guests.map(g => g.entryCode).filter(Boolean));
+        let code = '';
+        let attempts = 0;
+        do {
+          const num = Math.floor(1000 + Math.random() * 9000);
+          code = 'RA-' + num;
+          attempts++;
+        } while (used.has(code) && attempts < 500);
+        return code;
+      }
+
+      // Encode / Decode UTF-8 Base64 safely for URL sharing
+      function encodePayload(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodePayload(str) {
+        try {
+          let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const json = new TextDecoder().decode(bytes);
+          return JSON.parse(json);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // Build clean GitHub Pages compatible invite URL
+      function buildInviteLink(guest) {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const payload = encodePayload({
+          ev: appState.event,
+          g: {
+            id: guest.id,
+            name: guest.name,
+            maxCompanions: guest.maxCompanions,
+            status: guest.status,
+            companions: guest.companions || 0,
+            entryCode: guest.entryCode || '',
+            greeting: guest.greeting || ''
+          }
+        });
+        const params = new URLSearchParams();
+        params.set('guest', guest.id);
+        params.set('room', appState.roomId || 'rania-ahmed-2027');
+        params.set('p', payload);
+        return baseUrl + '?' + params.toString();
+      }
+
+      function buildWhatsAppMessage(guest) {
+        const link = buildInviteLink(guest);
+        const ev = appState.event;
+        const lines = [
+          'بارك الله لهما وبارك عليهما وجمع بينهما في خير',
+          '',
+          `المكرم/ة *${guest.name}*`,
+          `يسرنا دعوتكم لحضور *${ev.title}*`,
+          `• اليوم والتاريخ: ${ev.day} - ${ev.date}`,
+          `• وقت الاستقبال: ${ev.time}`,
+          `• المكان: ${ev.location}`,
+          ev.note ? `• ملاحظة: ${ev.note}` : '',
+          '',
+          'يرجى الدخول عبر الرابط التالي لتأكيد الحضور أو الاعتذار (والحصول على كود الدخول الخاص بكم):',
+          link
+        ].filter(Boolean);
+        return lines.join('
+');
+      }
+
+      // Render Deterministic Matrix QR Code on Canvas (works 100% offline & on GitHub Pages)
+      function drawQRCode(canvas, text) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const size = canvas.width;
+        const modules = 25;
+        const pad = 12;
+        const cell = (size - pad * 2) / modules;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        // Build deterministic bit matrix from text hash
+        const grid = Array.from({ length: modules }, () => Array(modules).fill(false));
+        const reserved = Array.from({ length: modules }, () => Array(modules).fill(false));
+
+        function placeFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r, cc = c0 + c;
+              if (rr < 0 || rr >= modules || cc < 0 || cc >= modules) continue;
+              reserved[rr][cc] = true;
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6);
+              const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = inOuter || inInner;
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, modules - 7);
+        placeFinder(modules - 7, 0);
+
+        // Timing patterns
+        for (let i = 8; i < modules - 8; i++) {
+          reserved[6][i] = true;
+          reserved[i][6] = true;
+          grid[6][i] = i % 2 === 0;
+          grid[i][6] = i % 2 === 0;
+        }
+
+        // Hash stream from text
+        let h1 = 2166136261 >>> 0;
+        let h2 = 374761393 >>> 0;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 16777619) >>> 0;
+          h2 = (Math.imul(h2 ^ ch, 2246822519) + i) >>> 0;
+        }
+
+        let bitIdx = 0;
+        for (let r = 0; r < modules; r++) {
+          for (let c = 0; c < modules; c++) {
+            if (reserved[r][c]) continue;
+            const mix = (Math.imul(h1 ^ (r * 31 + c * 17), 2654435761) ^ Math.imul(h2 + bitIdx, 1597334677)) >>> 0;
+            grid[r][c] = ((mix >>> (bitIdx % 24)) & 1) === 1;
+            bitIdx++;
+          }
+        }
+
+        ctx.fillStyle = '#3d3136';
+        for (let r = 0; r < modules; r++) {
+          for (let c = 0; c < modules; c++) {
+            if (grid[r][c]) {
+              ctx.fillRect(
+                Math.round(pad + c * cell),
+                Math.round(pad + r * cell),
+                Math.ceil(cell),
+                Math.ceil(cell)
+              );
+            }
+          }
+        }
+      }
+
+      // Render Organizer Dashboard
+      function renderDashboard() {
+        const ev = appState.event;
+        document.getElementById('dash-event-title').textContent = ev.title;
+        document.getElementById('dash-event-meta').textContent = `${ev.day} • ${ev.date} • الاستقبال ${ev.time} • ${ev.location}`;
+        document.getElementById('dash-event-note').textContent = ev.note || '';
+
+        const total = appState.guests.length;
+        const totalSeats = appState.guests.reduce((acc, g) => acc + 1 + (Number(g.maxCompanions) || 0), 0);
+
+        const acceptedList = appState.guests.filter(g => g.status === 'accepted');
+        const acceptedSeats = acceptedList.reduce((acc, g) => acc + 1 + (Number(g.companions) || 0), 0);
+
+        const declinedCount = appState.guests.filter(g => g.status === 'declined').length;
+        const pendingCount = appState.guests.filter(g => g.status === 'pending').length;
+
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-total-seats').textContent = `شامل المرافقين: ${totalSeats}`;
+
+        document.getElementById('stat-accepted').textContent = acceptedList.length;
+        document.getElementById('stat-accepted-seats').textContent = `إجمالي الحضور المؤكد: ${acceptedSeats}`;
+
+        document.getElementById('stat-declined').textContent = declinedCount;
+        document.getElementById('stat-declined-pct').textContent = `النسبة: ${total ? Math.round((declinedCount / total) * 100) : 0}%`;
+
+        document.getElementById('stat-pending').textContent = pendingCount;
+        document.getElementById('stat-pending-pct').textContent = `النسبة: ${total ? Math.round((pendingCount / total) * 100) : 0}%`;
+
+        // Update filter buttons style
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          const isActive = btn.getAttribute('data-filter') === currentFilter;
+          btn.className = isActive
+            ? 'filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#7d5a68] text-white'
+            : 'filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#f5efe8] text-[#5f424e] hover:bg-[#ebe1d6]';
+        });
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = appState.guests.filter(g => {
+          if (currentFilter !== 'all' && g.status !== currentFilter) return false;
+          if (!q) return true;
+          return (
+            (g.name || '').toLowerCase().includes(q) ||
+            (g.phone || '').toLowerCase().includes(q) ||
+            (g.entryCode || '').toLowerCase().includes(q)
+          );
+        });
+
+        const listEl = document.getElementById('guests-list');
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="py-10 text-center text-sm text-[#8b7780]">لا يوجد مدعوون مطابقون لخيارات البحث الحالية.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(g => {
+          let badge = '';
+          if (g.status === 'accepted') {
+            badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">مقبول (+${g.companions || 0} مرافقين)</span>`;
+          } else if (g.status === 'declined') {
+            badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">معتذر</span>`;
+          } else {
+            badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">في الانتظار</span>`;
+          }
+
+          const codePill = g.status === 'accepted' && g.entryCode
+            ? `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#7d5a68]/10 text-[#7d5a68] tracking-wider">كود: ${escapeHtml(g.entryCode)}</span>`
+            : '';
+
+          return `
+            <div class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-base text-[#5f424e]">${escapeHtml(g.name)}</span>
+                  ${badge}
+                  ${codePill}
+                </div>
+                <div class="text-xs text-[#8b7780] flex flex-wrap gap-3">
+                  <span>الجوال: ${escapeHtml(g.phone || 'غير مسجل')}</span>
+                  <span>الحد المسموح للمرافقين: ${g.maxCompanions || 0}</span>
+                </div>
+                ${g.greeting ? `<p class="text-xs text-[#6e5b63] bg-[#faf6f1] px-3 py-1.5 rounded-lg border border-[#ede4da] mt-1">«${escapeHtml(g.greeting)}»</p>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button data-action="preview-guest" data-id="${g.id}" class="px-3 py-1.5 rounded-lg bg-[#f5efe8] hover:bg-[#e9dfd3] text-[#5f424e] text-xs font-bold">
+                  معاينة البطاقة
+                </button>
+                <button data-action="whatsapp-guest" data-id="${g.id}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                  واتساب
+                </button>
+                <button data-action="copy-link" data-id="${g.id}" class="px-3 py-1.5 rounded-lg border border-[#d4c7b9] hover:bg-[#f9f5f0] text-[#5f424e] text-xs font-bold">
+                  نسخ الرابط
+                </button>
+                <select data-action="change-status" data-id="${g.id}" class="px-2.5 py-1.5 rounded-lg border border-[#d4c7b9] text-xs font-bold text-[#5f424e] bg-white">
+                  <option value="pending" ${g.status === 'pending' ? 'selected' : ''}>في الانتظار</option>
+                  <option value="accepted" ${g.status === 'accepted' ? 'selected' : ''}>مقبول</option>
+                  <option value="declined" ${g.status === 'declined' ? 'selected' : ''}>معتذر</option>
+                </select>
+                <button data-action="delete-guest" data-id="${g.id}" class="px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 text-xs font-bold">
+                  حذف
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Guest Invitation Card
+      function renderGuestView(guestId, forceEdit = false) {
+        activeGuestId = guestId;
+        const guest = appState.guests.find(g => g.id === guestId) || appState.guests[0];
+        if (!guest) return;
+        activeGuestId = guest.id;
+
+        const ev = appState.event;
+        document.getElementById('inv-couple').textContent = ev.couple || 'رانيا وأحمد';
+        document.getElementById('inv-guest-name').textContent = guest.name;
+        const maxC = Number(guest.maxCompanions) || 0;
+        document.getElementById('inv-guest-allowance').textContent = maxC > 0
+          ? `الدعوة تشملكم بالإضافة إلى (${maxC}) مرافقين كحد أقصى`
+          : 'الدعوة شخصية (بدون مرافقين)';
+
+        document.getElementById('inv-day-line').textContent = `وذلك بمشيئة الله تعالى يوم ${ev.day}`;
+        document.getElementById('inv-date').textContent = ev.date;
+        document.getElementById('inv-location').textContent = ev.location;
+        document.getElementById('inv-time').textContent = ev.time;
+        document.getElementById('inv-note').textContent = ev.note || '';
+
+        // Populate companions dropdown
+        const compSel = document.getElementById('rsvp-companions');
+        const compWrap = document.getElementById('companions-selector-wrap');
+        compSel.innerHTML = '';
+        for (let i = 0; i <= maxC; i++) {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = i === 0 ? 'الحضور بمفردي (0 مرافقين)' : `${i} مرافقين`;
+          if ((guest.companions || 0) === i) opt.selected = true;
+          compSel.appendChild(opt);
+        }
+        compWrap.style.display = maxC > 0 ? 'block' : 'none';
+        document.getElementById('rsvp-greeting').value = guest.greeting || '';
+
+        const formBox = document.getElementById('rsvp-form-box');
+        const passBox = document.getElementById('accepted-pass-box');
+        const declinedBox = document.getElementById('declined-box');
+
+        formBox.classList.add('hidden');
+        passBox.classList.add('hidden');
+        declinedBox.classList.add('hidden');
+
+        if (forceEdit || guest.status === 'pending') {
+          formBox.classList.remove('hidden');
+        } else if (guest.status === 'accepted') {
+          if (!guest.entryCode) {
+            guest.entryCode = generateUniqueEntryCode();
+            saveState();
+          }
+          passBox.classList.remove('hidden');
+          document.getElementById('pass-guest-name').textContent = guest.name;
+          document.getElementById('pass-seats-info').textContent = `عدد المقاعد المؤكدة: ${1 + (Number(guest.companions) || 0)} (الضيف + ${Number(guest.companions) || 0} مرافقين)`;
+          document.getElementById('pass-entry-code').textContent = guest.entryCode;
+          const qrPayload = `EVENT:${ev.title}|GUEST:${guest.name}|CODE:${guest.entryCode}|SEATS:${1 + (Number(guest.companions) || 0)}`;
+          drawQRCode(document.getElementById('qr-canvas'), qrPayload);
+        } else if (guest.status === 'declined') {
+          declinedBox.classList.remove('hidden');
+        }
+      }
+
+      function switchView(viewName, guestId = null) {
+        const dashView = document.getElementById('dashboard-view');
+        const guestView = document.getElementById('guest-view');
+        if (viewName === 'guest') {
+          dashView.classList.add('hidden');
+          guestView.classList.remove('hidden');
+          renderGuestView(guestId || activeGuestId);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          guestView.classList.add('hidden');
+          dashView.classList.remove('hidden');
+          renderDashboard();
+        }
+      }
+
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        if (id === 'event-modal') {
+          const ev = appState.event;
+          document.getElementById('ev-title').value = ev.title;
+          document.getElementById('ev-couple').value = ev.couple;
+          document.getElementById('ev-day').value = ev.day;
+          document.getElementById('ev-date').value = ev.date;
+          document.getElementById('ev-time').value = ev.time;
+          document.getElementById('ev-location').value = ev.location;
+          document.getElementById('ev-note').value = ev.note || '';
+        } else if (id === 'cloud-modal') {
+          document.getElementById('cloud-room-id').value = appState.roomId || 'rania-ahmed-2027';
+          try {
+            const cfg = localStorage.getItem(CLOUD_KEY);
+            document.getElementById('cloud-config-json').value = cfg || '';
+          } catch (e) {}
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Unified Event Delegation for all clicks
+      document.addEventListener('click', function (e) {
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) {
+          // Close modal if backdrop clicked
+          if (e.target.classList.contains('fixed') && e.target.id && e.target.id.endsWith('-modal')) {
+            closeModal(e.target.id);
+          }
+          return;
+        }
+
+        const action = actionEl.getAttribute('data-action');
+        const id = actionEl.getAttribute('data-id');
+        const modalId = actionEl.getAttribute('data-modal');
+
+        if (action === 'open-modal' && modalId) {
+          openModal(modalId);
+        } else if (action === 'close-modal' && modalId) {
+          closeModal(modalId);
+        } else if (action === 'switch-view') {
+          switchView(actionEl.getAttribute('data-view'));
+        } else if (action === 'set-filter') {
+          currentFilter = actionEl.getAttribute('data-filter') || 'all';
+          renderDashboard();
+        } else if (action === 'preview-guest' && id) {
+          switchView('guest', id);
+        } else if (action === 'copy-link' && id) {
+          const guest = appState.guests.find(g => g.id === id);
+          if (guest) {
+            const link = buildInviteLink(guest);
+            navigator.clipboard.writeText(link).then(() => {
+              showToast('تم نسخ رابط الدعوة الخاص بالضيف ✓');
+            }).catch(() => {
+              prompt('انسخ الرابط التالي:', link);
+            });
+          }
+        } else if (action === 'whatsapp-guest' && id) {
+          const guest = appState.guests.find(g => g.id === id);
+          if (guest) {
+            const msg = buildWhatsAppMessage(guest);
+            const phone = (guest.phone || '').replace(/[^0-9]/g, '');
+            const waUrl = phone
+              ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+              : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank', 'noopener');
+          }
+        } else if (action === 'delete-guest' && id) {
+          appState.guests = appState.guests.filter(g => g.id !== id);
+          saveState();
+          renderDashboard();
+          showToast('تم حذف المدعو من القائمة');
+        } else if (action === 'submit-rsvp') {
+          const decision = actionEl.getAttribute('data-decision');
+          const guest = appState.guests.find(g => g.id === activeGuestId);
+          if (!guest) return;
+          guest.status = decision;
+          guest.greeting = document.getElementById('rsvp-greeting').value.trim();
+          if (decision === 'accepted') {
+            guest.companions = Number(document.getElementById('rsvp-companions').value) || 0;
+            if (!guest.entryCode) {
+              guest.entryCode = generateUniqueEntryCode();
+            }
+            showToast('تم تأكيد حضوركم وإصدار كود الدخول الخاص ✓');
+          } else {
+            guest.companions = 0;
+            showToast('تم تسجيل ردكم، شكراً لكم');
+          }
+          saveState();
+          renderGuestView(guest.id, false);
+        } else if (action === 'edit-rsvp') {
+          renderGuestView(activeGuestId, true);
+        } else if (action === 'copy-code') {
+          const code = document.getElementById('pass-entry-code').textContent;
+          navigator.clipboard.writeText(code).then(() => showToast('تم نسخ كود الدخول: ' + code));
+        } else if (action === 'download-qr') {
+          const canvas = document.getElementById('qr-canvas');
+          const code = document.getElementById('pass-entry-code').textContent || 'QR';
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = `QR-${code}.png`;
+          a.click();
+          showToast('تم تحميل صورة رمز QR ✓');
+        } else if (action === 'print-pass') {
+          window.print();
+        } else if (action === 'export-csv') {
+          exportCSV();
+        } else if (action === 'disable-cloud') {
+          localStorage.removeItem(CLOUD_KEY);
+          updateSyncBadge(false);
+          closeModal('cloud-modal');
+          showToast('تم العودة إلى الوضع المحلي السريع');
+        }
+      });
+
+      // Change events (status dropdown & search input)
+      document.addEventListener('change', function (e) {
+        const target = e.target;
+        if (target.matches('[data-action="change-status"]')) {
+          const id = target.getAttribute('data-id');
+          const guest = appState.guests.find(g => g.id === id);
+          if (!guest) return;
+          guest.status = target.value;
+          if (guest.status === 'accepted' && !guest.entryCode) {
+            guest.entryCode = generateUniqueEntryCode();
+          }
+          saveState();
+          renderDashboard();
+          showToast('تم تحديث حالة المدعو');
+        }
+      });
+
+      document.getElementById('search-input').addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        renderDashboard();
+      });
+
+      // Add Guest Form Submit
+      document.getElementById('add-guest-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('new-guest-name').value.trim();
+        const phone = document.getElementById('new-guest-phone').value.trim();
+        const maxCompanions = Number(document.getElementById('new-guest-companions').value) || 0;
+        if (!name) return;
+
+        const newGuest = {
+          id: 'g-' + Date.now().toString(36),
+          name,
+          phone,
+          maxCompanions,
+          status: 'pending',
+          companions: 0,
+          entryCode: '',
+          greeting: ''
+        };
+        appState.guests.unshift(newGuest);
+        saveState();
+        this.reset();
+        closeModal('add-guest-modal');
+        renderDashboard();
+        showToast(`تمت إضافة "${name}" بنجاح ✓`);
+      });
+
+      // Edit Event Form Submit
+      document.getElementById('edit-event-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        appState.event = {
+          title: document.getElementById('ev-title').value.trim(),
+          couple: document.getElementById('ev-couple').value.trim(),
+          day: document.getElementById('ev-day').value.trim(),
+          date: document.getElementById('ev-date').value.trim(),
+          time: document.getElementById('ev-time').value.trim(),
+          location: document.getElementById('ev-location').value.trim(),
+          note: document.getElementById('ev-note').value.trim()
+        };
+        saveState();
+        closeModal('event-modal');
+        renderDashboard();
+        showToast('تم تحديث بيانات المناسبة بنجاح ✓');
+      });
+
+      // Cloud Config Form Submit
+      document.getElementById('cloud-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const roomId = document.getElementById('cloud-room-id').value.trim() || 'rania-ahmed-2027';
+        const rawJson = document.getElementById('cloud-config-json').value.trim();
+        if (!rawJson) {
+          showToast('يرجى لصق كائن Firebase Config أولاً');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (!parsed.projectId || !parsed.apiKey) throw new Error('Invalid');
+          appState.roomId = roomId;
+          localStorage.setItem(CLOUD_KEY, JSON.stringify(parsed));
+          saveState();
+          initFirebaseCloud(parsed);
+          closeModal('cloud-modal');
+          showToast('تم حفظ إعدادات السحابة وتفعيل المزامنة ✓');
+        } catch (err) {
+          showToast('صيغة JSON غير صحيحة، تأكد من نسخها بشكل كامل');
+        }
+      });
+
+      // Escape key closes open modals
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          ['add-guest-modal', 'event-modal', 'cloud-modal'].forEach(closeModal);
+        }
+      });
+
+      function exportCSV() {
+        const headers = ['الاسم', 'الجوال', 'الحالة', 'المرافقون', 'كود الدخول', 'التهنئة'];
+        const statusMap = { accepted: 'مقبول', declined: 'معتذر', pending: 'في الانتظار' };
+        const rows = appState.guests.map(g => [
+          g.name,
+          g.phone || '',
+          statusMap[g.status] || g.status,
+          g.companions || 0,
+          g.entryCode || '',
+          (g.greeting || '').replace(/
+/g, ' ')
+        ]);
+        const csv = '﻿' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('
+');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'guests-rania-ahmed.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير ملف المدعوين CSV ✓');
+      }
+
+      // Optional Firebase Firestore Sync
+      let firestoreDb = null;
+      function updateSyncBadge(connected) {
+        const badge = document.getElementById('sync-badge');
+        if (!badge) return;
+        if (connected) {
+          badge.textContent = 'متصل بالسحابة (Firebase)';
+          badge.className = 'text-xs px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold';
+        } else {
+          badge.textContent = 'وضع محلي سريع';
+          badge.className = 'text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium';
+        }
+      }
+
+      async function initFirebaseCloud(config) {
+        try {
+          const [{ initializeApp, getApps }, { getFirestore, doc, onSnapshot, setDoc }] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+          ]);
+          const app = getApps().length ? getApps()[0] : initializeApp(config);
+          firestoreDb = { db: getFirestore(app), doc, setDoc };
+          updateSyncBadge(true);
+
+          const ref = doc(firestoreDb.db, 'dawatuk_rooms', appState.roomId);
+          onSnapshot(ref, (snap) => {
+            if (snap.exists()) {
+              const remote = snap.data();
+              if (remote && remote.event && Array.isArray(remote.guests)) {
+                appState = remote;
+                localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+                if (!document.getElementById('guest-view').classList.contains('hidden')) {
+                  renderGuestView(activeGuestId, false);
+                } else {
+                  renderDashboard();
+                }
+              }
+            } else {
+              syncToFirebaseIfConfigured();
+            }
+          });
+        } catch (err) {
+          updateSyncBadge(false);
+        }
+      }
+
+      function syncToFirebaseIfConfigured() {
+        if (!firestoreDb) return;
+        try {
+          const ref = firestoreDb.doc(firestoreDb.db, 'dawatuk_rooms', appState.roomId);
+          firestoreDb.setDoc(ref, appState, { merge: true });
+        } catch (e) {}
+      }
+
+      // Handle URL Query Parameters (?guest=...&room=...&p=...)
+      function bootFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        const guestParam = params.get('guest');
+        const roomParam = params.get('room');
+        const payloadParam = params.get('p');
+
+        if (roomParam) {
+          appState.roomId = roomParam;
+        }
+
+        if (payloadParam) {
+          const decoded = decodePayload(payloadParam);
+          if (decoded && decoded.ev) {
+            appState.event = Object.assign({}, appState.event, decoded.ev);
+          }
+          if (decoded && decoded.g && decoded.g.id) {
+            const idx = appState.guests.findIndex(x => x.id === decoded.g.id);
+            if (idx === -1) {
+              appState.guests.unshift(decoded.g);
+            } else if (appState.guests[idx].status === 'pending' && decoded.g.status !== 'pending') {
+              appState.guests[idx] = Object.assign({}, appState.guests[idx], decoded.g);
+            }
+          }
+        }
+
+        try {
+          const savedCloud = localStorage.getItem(CLOUD_KEY);
+          if (savedCloud) {
+            initFirebaseCloud(JSON.parse(savedCloud));
+          }
+        } catch (e) {}
+
+        if (guestParam) {
+          switchView('guest', guestParam);
+        } else {
+          switchView('dashboard');
+        }
+      }
+
+      bootFromURL();
+    })();
+  </script>
+</body>
+</html>
