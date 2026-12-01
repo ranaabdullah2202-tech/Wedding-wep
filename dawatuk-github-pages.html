@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة دعوتك | حفل ملكة رانيا وأحمد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe9;
+      --surface: #ffffff;
+      --card: #fbf8f4;
+      --ink: #3d3136;
+      --muted: #7d6a72;
+      --line: #e4d8ca;
+      --primary: #7d5a68;
+      --primary-dark: #5e414d;
+      --primary-soft: rgba(125, 90, 104, 0.1);
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+      --ok-line: #a7f3d0;
+      --bad-bg: #fff1f2;
+      --bad-text: #be123c;
+      --bad-line: #fecdd3;
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --warn-line: #fde68a;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .font-ruqaa {
+      font-family: 'Aref Ruqaa', Georgia, serif;
+    }
+
+    .card-surface {
+      background-color: var(--card);
+      background-image: radial-gradient(rgba(125, 90, 104, 0.06) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--warn-line);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge.connected {
+      border-color: var(--ok-line);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-color: var(--line);
+    }
+
+    .btn-outline:hover {
+      background: #faf6f1;
+    }
+
+    .btn-soft {
+      background: #f4ece3;
+      color: var(--primary-dark);
+    }
+
+    .btn-soft:hover {
+      background: #eadfd3;
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--bad-text);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--bad-bg);
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d8cab9;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .banner {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .event-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .event-meta {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #615058;
+    }
+
+    .event-note {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .stat-card.ok { border-color: var(--ok-line); }
+    .stat-card.bad { border-color: var(--bad-line); }
+    .stat-card.warn { border-color: var(--warn-line); }
+
+    .stat-label {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stat-card.ok .stat-label { color: var(--ok-text); }
+    .stat-card.bad .stat-label { color: var(--bad-text); }
+    .stat-card.warn .stat-label { color: var(--warn-text); }
+
+    .stat-value {
+      margin: 6px 0 2px;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-card.ok .stat-value { color: var(--ok-text); }
+    .stat-card.bad .stat-value { color: var(--bad-text); }
+    .stat-card.warn .stat-value { color: var(--warn-text); }
+
+    .stat-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .guest-row {
+      padding: 16px 4px;
+      border-top: 1px solid #efe7de;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .guest-row:first-child {
+      border-top: none;
+    }
+
+    .guest-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .status-pill.accepted {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-line);
+    }
+
+    .status-pill.declined {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border-color: var(--bad-line);
+    }
+
+    .status-pill.pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-line);
+    }
+
+    .code-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .guest-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .guest-greeting {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #5c4b52;
+      background: #faf6f1;
+      border: 1px solid #ede4da;
+      border-radius: 10px;
+      padding: 7px 12px;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .row-actions .btn, .row-actions select {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .guest-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .return-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .invite-card {
+      border: 1px solid #dfd2c3;
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(61, 49, 54, 0.08);
+    }
+
+    .divider-bar {
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(125, 90, 104, 0.35);
+      margin: 0 auto 18px;
+    }
+
+    .bismillah-text {
+      margin: 0 0 10px;
+      font-size: 26px;
+      color: var(--primary);
+    }
+
+    .couple-heading {
+      margin: 12px 0;
+      font-size: 42px;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .guest-box {
+      margin: 18px 0;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
+    }
+
+    .guest-box-name {
+      margin: 2px 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 14px 4px;
+      margin: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .details-cell-mid {
+      border-right: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      padding: 0 6px;
+    }
+
+    .rsvp-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: right;
+      margin-top: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-accept {
+      background: #059669;
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .btn-accept:hover {
+      background: #047857;
+    }
+
+    .btn-decline {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border: 1px solid var(--bad-line);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .btn-decline:hover {
+      background: #ffe4e6;
+    }
+
+    .pass-card {
+      background: #fff;
+      border: 2px solid rgba(125, 90, 104, 0.28);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .qr-frame {
+      display: inline-block;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      margin: 10px 0;
+    }
+
+    .entry-code-display {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--primary);
+      margin: 4px 0 0;
+      user-select: all;
+    }
+
+    .pass-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .declined-card {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-line);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 16px;
+      color: var(--bad-text);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(34, 24, 29, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 460px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #efe7de;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: #888;
+      cursor: pointer;
+      padding: 2px 8px;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+    }
+
+    .modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #33272c;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-pass, #printable-pass * { visibility: visible; }
+      #printable-pass {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">د</div>
+        <div>
+          <h1 class="brand-title">منصة دعوتك</h1>
+          <p class="brand-sub">إدارة الدعوات وتأكيد الحضور (RSVP)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="sync-badge" class="badge">وضع محلي سريع</span>
+        <button type="button" id="open-cloud-btn" class="btn btn-outline">
+          إعداد السحابة (Firebase)
+        </button>
+        <button type="button" id="open-dashboard-btn" class="btn btn-primary">
+          لوحة المنظم
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="dashboard-view">
+      <div class="banner card-surface">
+        <div>
+          <span class="pill-tag">بطاقة المناسبة المعتمدة</span>
+          <h2 id="dash-event-title" class="event-title">حفل ملكة رانيا وأحمد</h2>
+          <p id="dash-event-meta" class="event-meta">الأحد • 2027-01-10 • الاستقبال 8:00 مساءً • قاعة كايا هول</p>
+          <p id="dash-event-note" class="event-note">عذراً يُمنع اصطحاب الأطفال</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="open-event-btn" class="btn btn-outline">
+            تعديل بيانات الحفل
+          </button>
+          <button type="button" id="open-add-guest-btn" class="btn btn-primary">
+            + إضافة مدعو
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p class="stat-label">إجمالي المدعوين</p>
+          <p id="stat-total" class="stat-value">0</p>
+          <p id="stat-total-seats" class="stat-sub">شامل المرافقين: 0</p>
+        </div>
+        <div class="stat-card ok">
+          <p class="stat-label">المقبولون (تأكيد الحضور)</p>
+          <p id="stat-accepted" class="stat-value">0</p>
+          <p id="stat-accepted-seats" class="stat-sub">إجمالي الحضور المؤكد: 0</p>
+        </div>
+        <div class="stat-card bad">
+          <p class="stat-label">المعتذرون (الرفض)</p>
+          <p id="stat-declined" class="stat-value">0</p>
+          <p id="stat-declined-pct" class="stat-sub">النسبة: 0%</p>
+        </div>
+        <div class="stat-card warn">
+          <p class="stat-label">في الانتظار (لم يردوا)</p>
+          <p id="stat-pending" class="stat-value">0</p>
+          <p id="stat-pending-pct" class="stat-sub">النسبة: 0%</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div class="search-box">
+            <input id="search-input" type="text" class="field-input"
+              placeholder="ابحث باسم المدعو، رقم الجوال، أو كود الدخول (مثل RA-7429)..." />
+          </div>
+          <div class="filter-group">
+            <button type="button" data-filter="all" class="btn btn-soft filter-btn active">الكل</button>
+            <button type="button" data-filter="accepted" class="btn btn-soft filter-btn">المقبولون</button>
+            <button type="button" data-filter="declined" class="btn btn-soft filter-btn">المعتذرون</button>
+            <button type="button" data-filter="pending" class="btn btn-soft filter-btn">في الانتظار</button>
+            <button type="button" id="export-csv-btn" class="btn btn-outline">تصدير CSV</button>
+          </div>
+        </div>
+
+        <div id="guests-list"></div>
+      </div>
+    </section>
+
+    <section id="guest-view" class="guest-wrap hidden">
+      <div class="return-bar">
+        <span>بطاقة الدعوة الخاصة بالمدعو</span>
+        <button type="button" id="back-to-dashboard-btn" class="btn btn-soft" style="padding:5px 10px;font-size:12px;">
+          العودة للوحة المنظم ←
+        </button>
+      </div>
+
+      <div class="invite-card card-surface">
+        <div class="divider-bar"></div>
+        <p class="font-ruqaa bismillah-text">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
+        <p class="event-meta">لحظات الفرح طُرزت من العُمر موعداً<br>نتشرف بدعوتكم لحضور حفل ملكة</p>
+        <h2 id="inv-couple" class="font-ruqaa couple-heading">رانيا وأحمد</h2>
+
+        <div class="guest-box">
+          <span class="event-note">دعوة خاصة إلى المكرم/ة</span>
+          <p id="inv-guest-name" class="guest-box-name">اسم المدعو</p>
+          <p id="inv-guest-allowance" class="event-note" style="color:var(--primary);font-weight:700;"></p>
+        </div>
+
+        <p id="inv-day-line" class="event-meta" style="font-weight:700;color:var(--primary-dark);"></p>
+
+        <div class="details-grid">
+          <div>
+            <span class="event-note">التاريخ</span>
+            <div id="inv-date" class="guest-meta" style="font-weight:800;color:var(--primary-dark);">2027-01-10</div>
+          </div>
+          <div class="details-cell-mid">
+            <span class="event-note">المكان</span>
+            <div id="inv-location" class="guest-meta" style="font-weight:800;color:var(--primary-dark);">قاعة كايا هول</div>
+          </div>
+          <div>
+            <span class="event-note">الاستقبال</span>
+            <div id="inv-time" class="guest-meta" style="font-weight:800;color:var(--primary-dark);">8:00 مساءً</div>
+          </div>
+        </div>
+
+        <p id="inv-note" class="event-note" style="color:var(--primary);font-weight:700;"></p>
+
+        <div id="rsvp-form-box" class="rsvp-box">
+          <p style="margin:0 0 12px;text-align:center;font-size:14px;font-weight:800;color:var(--primary-dark);">
+            يسعدنا تأكيد ردكم على الدعوة
+          </p>
+
+          <div id="companions-selector-wrap" class="form-group">
+            <label class="form-label" for="rsvp-companions">عدد المرافقين معكم</label>
+            <select id="rsvp-companions" class="field-select"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-greeting">كلمة تهنئة للعرسان (اختياري)</label>
+            <textarea id="rsvp-greeting" rows="2" class="field-textarea" placeholder="اكتب تهنئتك الجميلة لرانيا وأحمد..."></textarea>
+          </div>
+
+          <div class="decision-grid">
+            <button type="button" id="accept-rsvp-btn" class="btn btn-accept">
+              قبول الدعوة ✓
+            </button>
+            <button type="button" id="decline-rsvp-btn" class="btn btn-decline">
+              الاعتذار عن الحضور
+            </button>
+          </div>
+        </div>
+
+        <div id="accepted-pass-box" class="hidden">
+          <div id="printable-pass" class="pass-card">
+            <span class="status-pill accepted">تم تأكيد حضوركم بنجاح ✓</span>
+            <p class="event-meta" style="margin-top:8px;">بطاقة الدخول الشخصية لحفل ملكة <strong style="color:var(--primary-dark);">رانيا وأحمد</strong></p>
+            <p id="pass-guest-name" class="guest-box-name"></p>
+            <p id="pass-seats-info" class="event-note"></p>
+
+            <div class="qr-frame">
+              <canvas id="qr-canvas" width="180" height="180"></canvas>
+            </div>
+
+            <div>
+              <span class="event-note">كود الدخول الخاص (غير مكرر)</span>
+              <p id="pass-entry-code" class="entry-code-display">RA-0000</p>
+            </div>
+          </div>
+
+          <div class="pass-actions">
+            <button type="button" id="copy-code-btn" class="btn btn-primary">نسخ الكود</button>
+            <button type="button" id="download-qr-btn" class="btn btn-outline">حفظ QR</button>
+            <button type="button" id="print-pass-btn" class="btn btn-outline">طباعة</button>
+          </div>
+
+          <button type="button" id="edit-rsvp-btn" class="btn btn-danger-ghost" style="margin-top:10px;font-size:12px;">
+            تعديل الرد أو عدد المرافقين
+          </button>
+        </div>
+
+        <div id="declined-box" class="declined-card hidden">
+          <p style="margin:0 0 6px;font-size:16px;font-weight:800;">تم تسجيل اعتذاركم عن الحضور</p>
+          <p style="margin:0 0 12px;font-size:12px;">نشكركم على لطفكم ومشاركتكم الطيبة، ونتمنى لكم دوام السعادة.</p>
+          <button type="button" id="change-to-accept-btn" class="btn btn-outline" style="font-size:12px;">
+            تغيير الرد إلى قبول الدعوة
+          </button>
+        </div>
+
+        <p class="font-ruqaa bismillah-text" style="margin-top:22px;margin-bottom:0;">
+          وبحضوركم يتم الفرح والسرور
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Guest Modal -->
+  <div id="add-guest-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">إضافة مدعو جديد</h3>
+        <button type="button" data-close="add-guest-modal" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+      <form id="add-guest-form">
+        <div class="form-group">
+          <label class="form-label" for="new-guest-name">اسم المدعو *</label>
+          <input id="new-guest-name" type="text" required class="field-input" placeholder="مثال: أ. سارة بنت عبدالله" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-guest-phone">رقم الجوال (لإرسال واتساب)</label>
+          <input id="new-guest-phone" type="tel" class="field-input" placeholder="مثال: 966501234567" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-guest-companions">عدد المرافقين المسموح به</label>
+          <select id="new-guest-companions" class="field-select">
+            <option value="0">بدون مرافقين (المدعو فقط)</option>
+            <option value="1">مرافق واحد (1)</option>
+            <option value="2" selected>مرافقان (2)</option>
+            <option value="3">3 مرافقين</option>
+            <option value="4">4 مرافقين</option>
+            <option value="5">5 مرافقين</option>
+          </select>
+        </div>
+        <div class="modal-foot">
+          <button type="button" data-close="add-guest-modal" class="btn btn-outline">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ وإضافة المدعو</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Event Modal -->
+  <div id="event-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">تعديل بيانات الحفل</h3>
+        <button type="button" data-close="event-modal" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+      <form id="edit-event-form">
+        <div class="form-group">
+          <label class="form-label" for="ev-title">عنوان المناسبة</label>
+          <input id="ev-title" type="text" required class="field-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-couple">أسماء العرسان</label>
+          <input id="ev-couple" type="text" required class="field-input" />
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label" for="ev-day">اليوم</label>
+            <input id="ev-day" type="text" required class="field-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ev-date">التاريخ</label>
+            <input id="ev-date" type="text" required class="field-input" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label" for="ev-time">وقت الاستقبال</label>
+            <input id="ev-time" type="text" required class="field-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ev-location">المكان / القاعة</label>
+            <input id="ev-location" type="text" required class="field-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-note">تنبيه أسفل الدعوة</label>
+          <input id="ev-note" type="text" class="field-input" />
+        </div>
+        <div class="modal-foot">
+          <button type="button" data-close="event-modal" class="btn btn-outline">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cloud Settings Modal -->
+  <div id="cloud-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">المزامنة السحابية (Firebase)</h3>
+        <button type="button" data-close="cloud-modal" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+      <p class="event-meta" style="margin-bottom:12px;font-size:12px;">
+        للربط السحابي بحيث تصلك ردود الضيوف من أجهزتهم مباشرة، الصق كائن <strong>Firebase Config</strong> (بصيغة JSON) ومعرّف الغرفة.
+      </p>
+      <form id="cloud-form">
+        <div class="form-group">
+          <label class="form-label" for="cloud-room-id">معرّف المناسبة (Room ID)</label>
+          <input id="cloud-room-id" type="text" dir="ltr" class="field-input" style="text-align:left;" placeholder="rania-ahmed-2027" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cloud-config-json">Firebase Config (JSON)</label>
+          <textarea id="cloud-config-json" rows="5" dir="ltr" class="field-textarea" style="text-align:left;font-family:monospace;font-size:12px;"
+            placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+        </div>
+        <div class="modal-foot" style="justify-content:space-between;">
+          <button type="button" id="disable-cloud-btn" class="btn btn-danger-ghost" style="font-size:12px;">
+            إيقاف السحابة (وضع محلي)
+          </button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" data-close="cloud-modal" class="btn btn-outline">إغلاق</button>
+            <button type="submit" class="btn btn-primary">حفظ وتفعيل</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var STORAGE_PREFIX = 'dawatuk_rania_ahmed_';
+      var STATE_KEY = STORAGE_PREFIX + 'state_v3';
+      var CLOUD_KEY = STORAGE_PREFIX + 'cloud_v3';
+
+      var DEFAULT_STATE = {
+        roomId: 'rania-ahmed-2027',
+        event: {
+          title: 'حفل ملكة رانيا وأحمد',
+          couple: 'رانيا وأحمد',
+          day: 'الأحد',
+          date: '2027-01-10',
+          time: '8:00 مساءً',
+          location: 'قاعة كايا هول',
+          note: 'عذراً يُمنع اصطحاب الأطفال'
+        },
+        guests: [
+          {
+            id: 'g-101',
+            name: 'أ. خالد بن محمد السبيعي',
+            phone: '966501112233',
+            maxCompanions: 2,
+            status: 'accepted',
+            companions: 2,
+            entryCode: 'RA-7429',
+            greeting: 'ألف مبروك لرانيا وأحمد، بارك الله لهما وجمع بينهما في خير.'
+          },
+          {
+            id: 'g-102',
+            name: 'أ. نورة بنت عبدالعزيز',
+            phone: '966504445566',
+            maxCompanions: 1,
+            status: 'pending',
+            companions: 0,
+            entryCode: '',
+            greeting: ''
+          },
+          {
+            id: 'g-103',
+            name: 'م. فهد بن سعود القحطاني',
+            phone: '966507778899',
+            maxCompanions: 1,
+            status: 'declined',
+            companions: 0,
+            entryCode: '',
+            greeting: 'أعتذر لظروف السفر، وأتمنى لكما حياة زوجية سعيدة.'
+          }
+        ]
+      };
+
+      var appState = loadState();
+      var currentFilter = 'all';
+      var searchQuery = '';
+      var activeGuestId = null;
+      var firestoreDb = null;
+      var toastTimer = null;
+
+      function cloneDefaultState() {
+        return {
+          roomId: DEFAULT_STATE.roomId,
+          event: {
+            title: DEFAULT_STATE.event.title,
+            couple: DEFAULT_STATE.event.couple,
+            day: DEFAULT_STATE.event.day,
+            date: DEFAULT_STATE.event.date,
+            time: DEFAULT_STATE.event.time,
+            location: DEFAULT_STATE.event.location,
+            note: DEFAULT_STATE.event.note
+          },
+          guests: DEFAULT_STATE.guests.map(function (g) {
+            return {
+              id: g.id,
+              name: g.name,
+              phone: g.phone,
+              maxCompanions: g.maxCompanions,
+              status: g.status,
+              companions: g.companions,
+              entryCode: g.entryCode,
+              greeting: g.greeting
+            };
+          })
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STATE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.event && Array.isArray(parsed.guests)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return cloneDefaultState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+        syncToFirebaseIfConfigured();
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function generateUniqueEntryCode() {
+        var used = {};
+        appState.guests.forEach(function (g) {
+          if (g.entryCode) used[g.entryCode] = true;
+        });
+        var code = '';
+        var tries = 0;
+        do {
+          code = 'RA-' + Math.floor(1000 + Math.random() * 9000);
+          tries++;
+        } while (used[code] && tries < 500);
+        return code;
+      }
+
+      function encodePayload(obj) {
+        var json = JSON.stringify(obj);
+        var bytes = new TextEncoder().encode(json);
+        var bin = '';
+        for (var i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodePayload(str) {
+        try {
+          var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          var bin = atob(b64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+          }
+          return JSON.parse(new TextDecoder().decode(bytes));
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function buildInviteLink(guest) {
+        var baseUrl = window.location.origin + window.location.pathname;
+        var payload = encodePayload({
+          ev: appState.event,
+          g: {
+            id: guest.id,
+            name: guest.name,
+            maxCompanions: guest.maxCompanions,
+            status: guest.status,
+            companions: guest.companions || 0,
+            entryCode: guest.entryCode || '',
+            greeting: guest.greeting || ''
+          }
+        });
+        var params = new URLSearchParams();
+        params.set('guest', guest.id);
+        params.set('room', appState.roomId || 'rania-ahmed-2027');
+        params.set('p', payload);
+        return baseUrl + '?' + params.toString();
+      }
+
+      function buildWhatsAppMessage(guest) {
+        var link = buildInviteLink(guest);
+        var ev = appState.event;
+        var lines = [
+          'بارك الله لهما وبارك عليهما وجمع بينهما في خير',
+          '',
+          'المكرم/ة *' + guest.name + '*',
+          'يسرنا دعوتكم لحضور *' + ev.title + '*',
+          '• اليوم والتاريخ: ' + ev.day + ' - ' + ev.date,
+          '• وقت الاستقبال: ' + ev.time,
+          '• المكان: ' + ev.location
+        ];
+        if (ev.note) {
+          lines.push('• ملاحظة: ' + ev.note);
+        }
+        lines.push('');
+        lines.push('يرجى الدخول عبر الرابط التالي لتأكيد الحضور أو الاعتذار (والحصول على كود الدخول الخاص بكم):');
+        lines.push(link);
+        return lines.join('\n');
+      }
+
+      function drawQRCode(canvas, text) {
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var size = canvas.width;
+        var modules = 25;
+        var pad = 12;
+        var cell = (size - pad * 2) / modules;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        var grid = [];
+        var reserved = [];
+        for (var r = 0; r < modules; r++) {
+          grid[r] = [];
+          reserved[r] = [];
+          for (var c = 0; c < modules; c++) {
+            grid[r][c] = false;
+            reserved[r][c] = false;
+          }
+        }
+
+        function placeFinder(r0, c0) {
+          for (var rr = -1; rr <= 7; rr++) {
+            for (var cc = -1; cc <= 7; cc++) {
+              var rPos = r0 + rr;
+              var cPos = c0 + cc;
+              if (rPos < 0 || rPos >= modules || cPos < 0 || cPos >= modules) continue;
+              reserved[rPos][cPos] = true;
+              var inOuter = rr >= 0 && rr <= 6 && cc >= 0 && cc <= 6 && (rr === 0 || rr === 6 || cc === 0 || cc === 6);
+              var inInner = rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4;
+              grid[rPos][cPos] = inOuter || inInner;
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, modules - 7);
+        placeFinder(modules - 7, 0);
+
+        for (var k = 8; k < modules - 8; k++) {
+          reserved[6][k] = true;
+          reserved[k][6] = true;
+          grid[6][k] = k % 2 === 0;
+          grid[k][6] = k % 2 === 0;
+        }
+
+        var h1 = 2166136261 >>> 0;
+        var h2 = 374761393 >>> 0;
+        for (var i = 0; i < text.length; i++) {
+          var ch = text.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 16777619) >>> 0;
+          h2 = (Math.imul(h2 ^ ch, 2246822519) + i) >>> 0;
+        }
+
+        var bitIdx = 0;
+        for (var row = 0; row < modules; row++) {
+          for (var col = 0; col < modules; col++) {
+            if (reserved[row][col]) continue;
+            var mix = (Math.imul(h1 ^ (row * 31 + col * 17), 2654435761) ^ Math.imul(h2 + bitIdx, 1597334677)) >>> 0;
+            grid[row][col] = ((mix >>> (bitIdx % 24)) & 1) === 1;
+            bitIdx++;
+          }
+        }
+
+        ctx.fillStyle = '#3d3136';
+        for (var y = 0; y < modules; y++) {
+          for (var x = 0; x < modules; x++) {
+            if (grid[y][x]) {
+              ctx.fillRect(
+                Math.round(pad + x * cell),
+                Math.round(pad + y * cell),
+                Math.ceil(cell),
+                Math.ceil(cell)
+              );
+            }
+          }
+        }
+      }
+
+      function renderDashboard() {
+        var ev = appState.event;
+        document.getElementById('dash-event-title').textContent = ev.title;
+        document.getElementById('dash-event-meta').textContent = ev.day + ' • ' + ev.date + ' • الاستقبال ' + ev.time + ' • ' + ev.location;
+        document.getElementById('dash-event-note').textContent = ev.note || '';
+
+        var total = appState.guests.length;
+        var totalSeats = appState.guests.reduce(function (sum, g) {
+          return sum + 1 + (Number(g.maxCompanions) || 0);
+        }, 0);
+
+        var acceptedList = appState.guests.filter(function (g) { return g.status === 'accepted'; });
+        var acceptedSeats = acceptedList.reduce(function (sum, g) {
+          return sum + 1 + (Number(g.companions) || 0);
+        }, 0);
+
+        var declinedCount = appState.guests.filter(function (g) { return g.status === 'declined'; }).length;
+        var pendingCount = appState.guests.filter(function (g) { return g.status === 'pending'; }).length;
+
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-total-seats').textContent = 'شامل المرافقين: ' + totalSeats;
+
+        document.getElementById('stat-accepted').textContent = acceptedList.length;
+        document.getElementById('stat-accepted-seats').textContent = 'إجمالي الحضور المؤكد: ' + acceptedSeats;
+
+        document.getElementById('stat-declined').textContent = declinedCount;
+        document.getElementById('stat-declined-pct').textContent = 'النسبة: ' + (total ? Math.round((declinedCount / total) * 100) : 0) + '%';
+
+        document.getElementById('stat-pending').textContent = pendingCount;
+        document.getElementById('stat-pending-pct').textContent = 'النسبة: ' + (total ? Math.round((pendingCount / total) * 100) : 0) + '%';
+
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        for (var i = 0; i < filterBtns.length; i++) {
+          var btn = filterBtns[i];
+          if (btn.getAttribute('data-filter') === currentFilter) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        }
+
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = appState.guests.filter(function (g) {
+          if (currentFilter !== 'all' && g.status !== currentFilter) return false;
+          if (!q) return true;
+          return (
+            (g.name || '').toLowerCase().indexOf(q) !== -1 ||
+            (g.phone || '').toLowerCase().indexOf(q) !== -1 ||
+            (g.entryCode || '').toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        var listEl = document.getElementById('guests-list');
+        if (!filtered.length) {
+          listEl.innerHTML = '<div style="padding:36px 12px;text-align:center;font-size:14px;color:var(--muted);">لا يوجد مدعوون مطابقون لخيارات البحث الحالية.</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(function (g) {
+          var badge = '<span class="status-pill pending">في الانتظار</span>';
+          if (g.status === 'accepted') {
+            badge = '<span class="status-pill accepted">مقبول (+' + (g.companions || 0) + ' مرافقين)</span>';
+          } else if (g.status === 'declined') {
+            badge = '<span class="status-pill declined">معتذر</span>';
+          }
+
+          var codePill = (g.status === 'accepted' && g.entryCode)
+            ? '<span class="code-pill">كود: ' + escapeHtml(g.entryCode) + '</span>'
+            : '';
+
+          var greetingHtml = g.greeting
+            ? '<div class="guest-greeting">«' + escapeHtml(g.greeting) + '»</div>'
+            : '';
+
+          return (
+            '<div class="guest-row">' +
+              '<div>' +
+                '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
+                  '<span class="guest-name">' + escapeHtml(g.name) + '</span>' +
+                  badge +
+                  codePill +
+                '</div>' +
+                '<div class="guest-meta">' +
+                  '<span>الجوال: ' + escapeHtml(g.phone || 'غير مسجل') + '</span> • ' +
+                  '<span>الحد المسموح للمرافقين: ' + (g.maxCompanions || 0) + '</span>' +
+                '</div>' +
+                greetingHtml +
+              '</div>' +
+              '<div class="row-actions">' +
+                '<button type="button" data-row-action="preview" data-guest-id="' + g.id + '" class="btn btn-soft">معاينة البطاقة</button>' +
+                '<button type="button" data-row-action="whatsapp" data-guest-id="' + g.id + '" class="btn btn-whatsapp">واتساب</button>' +
+                '<button type="button" data-row-action="copy" data-guest-id="' + g.id + '" class="btn btn-outline">نسخ الرابط</button>' +
+                '<select data-row-action="status" data-guest-id="' + g.id + '" class="field-select" style="width:auto;">' +
+                  '<option value="pending"' + (g.status === 'pending' ? ' selected' : '') + '>في الانتظار</option>' +
+                  '<option value="accepted"' + (g.status === 'accepted' ? ' selected' : '') + '>مقبول</option>' +
+                  '<option value="declined"' + (g.status === 'declined' ? ' selected' : '') + '>معتذر</option>' +
+                '</select>' +
+                '<button type="button" data-row-action="delete" data-guest-id="' + g.id + '" class="btn btn-danger-ghost">حذف</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderGuestView(guestId, forceEdit) {
+        var guest = null;
+        for (var i = 0; i < appState.guests.length; i++) {
+          if (appState.guests[i].id === guestId) {
+            guest = appState.guests[i];
+            break;
+          }
+        }
+        if (!guest && appState.guests.length) {
+          guest = appState.guests[0];
+        }
+        if (!guest) return;
+        activeGuestId = guest.id;
+
+        var ev = appState.event;
+        document.getElementById('inv-couple').textContent = ev.couple || 'رانيا وأحمد';
+        document.getElementById('inv-guest-name').textContent = guest.name;
+
+        var maxC = Number(guest.maxCompanions) || 0;
+        document.getElementById('inv-guest-allowance').textContent = maxC > 0
+          ? 'الدعوة تشملكم بالإضافة إلى (' + maxC + ') مرافقين كحد أقصى'
+          : 'الدعوة شخصية (بدون مرافقين)';
+
+        document.getElementById('inv-day-line').textContent = 'وذلك بمشيئة الله تعالى يوم ' + ev.day;
+        document.getElementById('inv-date').textContent = ev.date;
+        document.getElementById('inv-location').textContent = ev.location;
+        document.getElementById('inv-time').textContent = ev.time;
+        document.getElementById('inv-note').textContent = ev.note || '';
+
+        var compSel = document.getElementById('rsvp-companions');
+        var compWrap = document.getElementById('companions-selector-wrap');
+        compSel.innerHTML = '';
+        for (var c = 0; c <= maxC; c++) {
+          var opt = document.createElement('option');
+          opt.value = String(c);
+          opt.textContent = c === 0 ? 'الحضور بمفردي (0 مرافقين)' : c + ' مرافقين';
+          if ((Number(guest.companions) || 0) === c) opt.selected = true;
+          compSel.appendChild(opt);
+        }
+        compWrap.style.display = maxC > 0 ? 'block' : 'none';
+        document.getElementById('rsvp-greeting').value = guest.greeting || '';
+
+        var formBox = document.getElementById('rsvp-form-box');
+        var passBox = document.getElementById('accepted-pass-box');
+        var declinedBox = document.getElementById('declined-box');
+
+        formBox.classList.add('hidden');
+        passBox.classList.add('hidden');
+        declinedBox.classList.add('hidden');
+
+        if (forceEdit || guest.status === 'pending') {
+          formBox.classList.remove('hidden');
+        } else if (guest.status === 'accepted') {
+          if (!guest.entryCode) {
+            guest.entryCode = generateUniqueEntryCode();
+            saveState();
+          }
+          passBox.classList.remove('hidden');
+          var seats = 1 + (Number(guest.companions) || 0);
+          document.getElementById('pass-guest-name').textContent = guest.name;
+          document.getElementById('pass-seats-info').textContent = 'عدد المقاعد المؤكدة: ' + seats + ' (الضيف + ' + (Number(guest.companions) || 0) + ' مرافقين)';
+          document.getElementById('pass-entry-code').textContent = guest.entryCode;
+          drawQRCode(
+            document.getElementById('qr-canvas'),
+            'EVENT:' + ev.title + '|GUEST:' + guest.name + '|CODE:' + guest.entryCode + '|SEATS:' + seats
+          );
+        } else if (guest.status === 'declined') {
+          declinedBox.classList.remove('hidden');
+        }
+      }
+
+      function switchView(viewName, guestId) {
+        var dashView = document.getElementById('dashboard-view');
+        var guestView = document.getElementById('guest-view');
+        if (viewName === 'guest') {
+          dashView.classList.add('hidden');
+          guestView.classList.remove('hidden');
+          renderGuestView(guestId || activeGuestId, false);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+        } else {
+          guestView.classList.add('hidden');
+          dashView.classList.remove('hidden');
+          renderDashboard();
+        }
+      }
+
+      function openModal(id) {
+        var modal = document.getElementById(id);
+        if (!modal) return;
+        if (id === 'event-modal') {
+          var ev = appState.event;
+          document.getElementById('ev-title').value = ev.title;
+          document.getElementById('ev-couple').value = ev.couple;
+          document.getElementById('ev-day').value = ev.day;
+          document.getElementById('ev-date').value = ev.date;
+          document.getElementById('ev-time').value = ev.time;
+          document.getElementById('ev-location').value = ev.location;
+          document.getElementById('ev-note').value = ev.note || '';
+        } else if (id === 'cloud-modal') {
+          document.getElementById('cloud-room-id').value = appState.roomId || 'rania-ahmed-2027';
+          try {
+            document.getElementById('cloud-config-json').value = localStorage.getItem(CLOUD_KEY) || '';
+          } catch (e) {}
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        var modal = document.getElementById(id);
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          prompt('انسخ النص التالي:', text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function exportCSV() {
+        var headers = ['الاسم', 'الجوال', 'الحالة', 'المرافقون', 'كود الدخول', 'التهنئة'];
+        var statusMap = { accepted: 'مقبول', declined: 'معتذر', pending: 'في الانتظار' };
+        var rows = appState.guests.map(function (g) {
+          return [
+            g.name,
+            g.phone || '',
+            statusMap[g.status] || g.status,
+            g.companions || 0,
+            g.entryCode || '',
+            (g.greeting || '').replace(/\r?\n/g, ' ')
+          ];
+        });
+        var allRows = [headers].concat(rows);
+        var csvBody = allRows.map(function (r) {
+          return r.map(function (v) {
+            return '"' + String(v).replace(/"/g, '""') + '"';
+          }).join(',');
+        }).join('\n');
+        var csv = '\uFEFF' + csvBody;
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'guests-rania-ahmed.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير ملف المدعوين CSV ✓');
+      }
+
+      function updateSyncBadge(connected) {
+        var badge = document.getElementById('sync-badge');
+        if (!badge) return;
+        if (connected) {
+          badge.textContent = 'متصل بالسحابة (Firebase)';
+          badge.classList.add('connected');
+        } else {
+          badge.textContent = 'وضع محلي سريع';
+          badge.classList.remove('connected');
+        }
+      }
+
+      function initFirebaseCloud(config) {
+        try {
+          Promise.all([
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+          ]).then(function (mods) {
+            var initializeApp = mods[0].initializeApp;
+            var getApps = mods[0].getApps;
+            var getFirestore = mods[1].getFirestore;
+            var doc = mods[1].doc;
+            var onSnapshot = mods[1].onSnapshot;
+            var setDoc = mods[1].setDoc;
+
+            var app = getApps().length ? getApps()[0] : initializeApp(config);
+            firestoreDb = { db: getFirestore(app), doc: doc, setDoc: setDoc };
+            updateSyncBadge(true);
+
+            var ref = doc(firestoreDb.db, 'dawatuk_rooms', appState.roomId);
+            onSnapshot(ref, function (snap) {
+              if (snap.exists()) {
+                var remote = snap.data();
+                if (remote && remote.event && Array.isArray(remote.guests)) {
+                  appState = remote;
+                  try { localStorage.setItem(STATE_KEY, JSON.stringify(appState)); } catch (e) {}
+                  if (!document.getElementById('guest-view').classList.contains('hidden')) {
+                    renderGuestView(activeGuestId, false);
+                  } else {
+                    renderDashboard();
+                  }
+                }
+              } else {
+                syncToFirebaseIfConfigured();
+              }
+            });
+          }).catch(function () {
+            updateSyncBadge(false);
+          });
+        } catch (e) {
+          updateSyncBadge(false);
+        }
+      }
+
+      function syncToFirebaseIfConfigured() {
+        if (!firestoreDb) return;
+        try {
+          var ref = firestoreDb.doc(firestoreDb.db, 'dawatuk_rooms', appState.roomId);
+          firestoreDb.setDoc(ref, appState, { merge: true });
+        } catch (e) {}
+      }
+
+      document.getElementById('open-cloud-btn').addEventListener('click', function () { openModal('cloud-modal'); });
+      document.getElementById('open-dashboard-btn').addEventListener('click', function () { switchView('dashboard'); });
+      document.getElementById('open-event-btn').addEventListener('click', function () { openModal('event-modal'); });
+      document.getElementById('open-add-guest-btn').addEventListener('click', function () { openModal('add-guest-modal'); });
+      document.getElementById('back-to-dashboard-btn').addEventListener('click', function () { switchView('dashboard'); });
+      document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
+
+      var filterButtons = document.querySelectorAll('.filter-btn');
+      for (var f = 0; f < filterButtons.length; f++) {
+        filterButtons[f].addEventListener('click', function () {
+          currentFilter = this.getAttribute('data-filter') || 'all';
+          renderDashboard();
+        });
+      }
+
+      var closeButtons = document.querySelectorAll('[data-close]');
+      for (var cl = 0; cl < closeButtons.length; cl++) {
+        closeButtons[cl].addEventListener('click', function () {
+          closeModal(this.getAttribute('data-close'));
+        });
+      }
+
+      var backdrops = document.querySelectorAll('.modal-backdrop');
+      for (var mb = 0; mb < backdrops.length; mb++) {
+        backdrops[mb].addEventListener('click', function (e) {
+          if (e.target === this) closeModal(this.id);
+        });
+      }
+
+      function handleRsvpDecision(decision) {
+        var guest = null;
+        for (var i = 0; i < appState.guests.length; i++) {
+          if (appState.guests[i].id === activeGuestId) {
+            guest = appState.guests[i];
+            break;
+          }
+        }
+        if (!guest) return;
+        guest.status = decision;
+        guest.greeting = document.getElementById('rsvp-greeting').value.trim();
+        if (decision === 'accepted') {
+          guest.companions = Number(document.getElementById('rsvp-companions').value) || 0;
+          if (!guest.entryCode) guest.entryCode = generateUniqueEntryCode();
+          showToast('تم تأكيد حضوركم وإصدار كود الدخول الخاص ✓');
+        } else {
+          guest.companions = 0;
+          showToast('تم تسجيل ردكم، شكراً لكم');
+        }
+        saveState();
+        renderGuestView(guest.id, false);
+      }
+
+      document.getElementById('accept-rsvp-btn').addEventListener('click', function () { handleRsvpDecision('accepted'); });
+      document.getElementById('decline-rsvp-btn').addEventListener('click', function () { handleRsvpDecision('declined'); });
+      document.getElementById('edit-rsvp-btn').addEventListener('click', function () { renderGuestView(activeGuestId, true); });
+      document.getElementById('change-to-accept-btn').addEventListener('click', function () { renderGuestView(activeGuestId, true); });
+
+      document.getElementById('copy-code-btn').addEventListener('click', function () {
+        var code = document.getElementById('pass-entry-code').textContent;
+        copyText(code, 'تم نسخ كود الدخول: ' + code);
+      });
+
+      document.getElementById('download-qr-btn').addEventListener('click', function () {
+        var canvas = document.getElementById('qr-canvas');
+        var code = document.getElementById('pass-entry-code').textContent || 'QR';
+        var a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'QR-' + code + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('تم تحميل صورة رمز QR ✓');
+      });
+
+      document.getElementById('print-pass-btn').addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('disable-cloud-btn').addEventListener('click', function () {
+        try { localStorage.removeItem(CLOUD_KEY); } catch (e) {}
+        firestoreDb = null;
+        updateSyncBadge(false);
+        closeModal('cloud-modal');
+        showToast('تم العودة إلى الوضع المحلي السريع');
+      });
+
+      var guestsListEl = document.getElementById('guests-list');
+      guestsListEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-row-action]');
+        if (!btn) return;
+        var rowAction = btn.getAttribute('data-row-action');
+        var guestId = btn.getAttribute('data-guest-id');
+        var guest = null;
+        for (var i = 0; i < appState.guests.length; i++) {
+          if (appState.guests[i].id === guestId) {
+            guest = appState.guests[i];
+            break;
+          }
+        }
+        if (!guest) return;
+
+        if (rowAction === 'preview') {
+          switchView('guest', guest.id);
+        } else if (rowAction === 'whatsapp') {
+          var msg = buildWhatsAppMessage(guest);
+          var phone = (guest.phone || '').replace(/[^0-9]/g, '');
+          var waUrl = phone
+            ? 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg)
+            : 'https://wa.me/?text=' + encodeURIComponent(msg);
+          window.open(waUrl, '_blank', 'noopener');
+        } else if (rowAction === 'copy') {
+          copyText(buildInviteLink(guest), 'تم نسخ رابط الدعوة الخاص بالضيف ✓');
+        } else if (rowAction === 'delete') {
+          appState.guests = appState.guests.filter(function (item) { return item.id !== guest.id; });
+          saveState();
+          renderDashboard();
+          showToast('تم حذف المدعو من القائمة');
+        }
+      });
+
+      guestsListEl.addEventListener('change', function (e) {
+        var sel = e.target;
+        if (sel.getAttribute('data-row-action') !== 'status') return;
+        var guestId = sel.getAttribute('data-guest-id');
+        var guest = null;
+        for (var i = 0; i < appState.guests.length; i++) {
+          if (appState.guests[i].id === guestId) {
+            guest = appState.guests[i];
+            break;
+          }
+        }
+        if (!guest) return;
+        guest.status = sel.value;
+        if (guest.status === 'accepted' && !guest.entryCode) {
+          guest.entryCode = generateUniqueEntryCode();
+        }
+        saveState();
+        renderDashboard();
+        showToast('تم تحديث حالة المدعو');
+      });
+
+      document.getElementById('search-input').addEventListener('input', function () {
+        searchQuery = this.value;
+        renderDashboard();
+      });
+
+      document.getElementById('add-guest-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nameInput = document.getElementById('new-guest-name');
+        var phoneInput = document.getElementById('new-guest-phone');
+        var compSelect = document.getElementById('new-guest-companions');
+        var name = nameInput.value.trim();
+        if (!name) return;
+
+        appState.guests.unshift({
+          id: 'g-' + Date.now().toString(36),
+          name: name,
+          phone: phoneInput.value.trim(),
+          maxCompanions: Number(compSelect.value) || 0,
+          status: 'pending',
+          companions: 0,
+          entryCode: '',
+          greeting: ''
+        });
+        saveState();
+        this.reset();
+        closeModal('add-guest-modal');
+        renderDashboard();
+        showToast('تمت إضافة "' + name + '" بنجاح ✓');
+      });
+
+      document.getElementById('edit-event-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        appState.event = {
+          title: document.getElementById('ev-title').value.trim(),
+          couple: document.getElementById('ev-couple').value.trim(),
+          day: document.getElementById('ev-day').value.trim(),
+          date: document.getElementById('ev-date').value.trim(),
+          time: document.getElementById('ev-time').value.trim(),
+          location: document.getElementById('ev-location').value.trim(),
+          note: document.getElementById('ev-note').value.trim()
+        };
+        saveState();
+        closeModal('event-modal');
+        renderDashboard();
+        showToast('تم تحديث بيانات المناسبة بنجاح ✓');
+      });
+
+      document.getElementById('cloud-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var roomId = document.getElementById('cloud-room-id').value.trim() || 'rania-ahmed-2027';
+        var rawJson = document.getElementById('cloud-config-json').value.trim();
+        if (!rawJson) {
+          showToast('يرجى لصق كائن Firebase Config أولاً');
+          return;
+        }
+        try {
+          var parsed = JSON.parse(rawJson);
+          if (!parsed.projectId || !parsed.apiKey) throw new Error('Invalid');
+          appState.roomId = roomId;
+          try { localStorage.setItem(CLOUD_KEY, JSON.stringify(parsed)); } catch (err) {}
+          saveState();
+          initFirebaseCloud(parsed);
+          closeModal('cloud-modal');
+          showToast('تم حفظ إعدادات السحابة وتفعيل المزامنة ✓');
+        } catch (err) {
+          showToast('صيغة JSON غير صحيحة، تأكد من نسخها بشكل كامل');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal('add-guest-modal');
+          closeModal('event-modal');
+          closeModal('cloud-modal');
+        }
+      });
+
+      function bootFromURL() {
+        var params = new URLSearchParams(window.location.search || '');
+        var guestParam = params.get('guest');
+        var roomParam = params.get('room');
+        var payloadParam = params.get('p');
+
+        if (roomParam) appState.roomId = roomParam;
+
+        if (payloadParam) {
+          var decoded = decodePayload(payloadParam);
+          if (decoded && decoded.ev) {
+            appState.event = {
+              title: decoded.ev.title || appState.event.title,
+              couple: decoded.ev.couple || appState.event.couple,
+              day: decoded.ev.day || appState.event.day,
+              date: decoded.ev.date || appState.event.date,
+              time: decoded.ev.time || appState.event.time,
+              location: decoded.ev.location || appState.event.location,
+              note: decoded.ev.note !== undefined ? decoded.ev.note : appState.event.note
+            };
+          }
+          if (decoded && decoded.g && decoded.g.id) {
+            var foundIdx = -1;
+            for (var i = 0; i < appState.guests.length; i++) {
+              if (appState.guests[i].id === decoded.g.id) {
+                foundIdx = i;
+                break;
+              }
+            }
+            if (foundIdx === -1) {
+              appState.guests.unshift(decoded.g);
+            } else if (appState.guests[foundIdx].status === 'pending' && decoded.g.status !== 'pending') {
+              appState.guests[foundIdx] = decoded.g;
+            }
+          }
+        }
+
+        try {
+          var savedCloud = localStorage.getItem(CLOUD_KEY);
+          if (savedCloud) initFirebaseCloud(JSON.parse(savedCloud));
+        } catch (e) {}
+
+        if (guestParam) {
+          switchView('guest', guestParam);
+        } else {
+          switchView('dashboard');
+        }
+      }
+
+      bootFromURL();
+    })();
+  </script>
+</body>
+</html>
